@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="description" content="مصروفي — تطبيق بسيط لتسجيل ومتابعة مصاريفك اليومية." />
+    <title>مصروفي | مصاريفي اليومية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">م</div>
+          <div>
+            <h1>مصروفي</h1>
+            <p>تابع مصاريفك بوضوح</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="clearAllBtn" title="مسح كل البيانات" aria-label="مسح كل البيانات">⌫</button>
+          <div class="today-chip" id="todayLabel"></div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow">لوحة التحكم</p>
+            <h2>مصروفاتك، <span>تحت السيطرة.</span></h2>
+            <p class="hero-copy">سجّل ما تنفقه خلال ثوانٍ، واعرف أين يذهب دخلك دون تعقيد.</p>
+          </div>
+          <div class="hero-orbit"><span>ر.س</span></div>
+        </section>
+
+        <section class="summary-grid" aria-label="ملخص المصروفات">
+          <article class="summary-card primary-card">
+            <div class="card-icon">↗</div>
+            <div>
+              <p>إجمالي هذا الشهر</p>
+              <strong id="monthTotal">0.00 ر.س</strong>
+            </div>
+            <small id="monthCount">0 عملية</small>
+          </article>
+          <article class="summary-card">
+            <div class="card-icon mint">اليوم</div>
+            <div>
+              <p>مصروف اليوم</p>
+              <strong id="dayTotal">0.00 ر.س</strong>
+            </div>
+            <small id="dayCount">0 عملية</small>
+          </article>
+          <article class="summary-card">
+            <div class="card-icon sand">⌁</div>
+            <div>
+              <p>متوسط العملية</p>
+              <strong id="averageTotal">0.00 ر.س</strong>
+            </div>
+            <small>منذ البداية</small>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="panel add-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">تسجيل جديد</p>
+                <h3>أضف مصروفًا</h3>
+              </div>
+              <div class="plus-badge">＋</div>
+            </div>
+            <form id="expenseForm">
+              <label>
+                <span>وصف المصروف</span>
+                <input id="description" name="description" type="text" placeholder="مثال: غداء العمل" maxlength="60" required />
+              </label>
+              <div class="form-row">
+                <label>
+                  <span>المبلغ</span>
+                  <div class="amount-input"><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required /><b>ر.س</b></div>
+                </label>
+                <label>
+                  <span>التاريخ</span>
+                  <input id="date" name="date" type="date" required />
+                </label>
+              </div>
+              <label>
+                <span>التصنيف</span>
+                <select id="category" name="category">
+                  <option value="food">طعام ومشروبات</option>
+                  <option value="transport">مواصلات</option>
+                  <option value="shopping">تسوق</option>
+                  <option value="bills">فواتير</option>
+                  <option value="health">صحة</option>
+                  <option value="entertainment">ترفيه</option>
+                  <option value="other">أخرى</option>
+                </select>
+              </label>
+              <button class="primary-button" type="submit"><span>حفظ المصروف</span><b>↵</b></button>
+              <p class="form-note">بياناتك تُحفظ على هذا المتصفح فقط.</p>
+            </form>
+          </div>
+
+          <div class="panel list-panel">
+            <div class="panel-heading list-heading">
+              <div>
+                <p class="eyebrow">السجل</p>
+                <h3>آخر المصروفات</h3>
+              </div>
+              <select id="filterCategory" class="compact-select" aria-label="تصفية حسب التصنيف">
+                <option value="all">كل التصنيفات</option>
+                <option value="food">طعام ومشروبات</option>
+                <option value="transport">مواصلات</option>
+                <option value="shopping">تسوق</option>
+                <option value="bills">فواتير</option>
+                <option value="health">صحة</option>
+                <option value="entertainment">ترفيه</option>
+                <option value="other">أخرى</option>
+              </select>
+            </div>
+            <div id="expenseList" class="expense-list"></div>
+            <div id="emptyState" class="empty-state">
+              <div class="empty-icon">◌</div>
+              <h4>لا توجد مصروفات بعد</h4>
+              <p>ابدأ بإضافة أول مصروف لك وسيظهر هنا.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer><span>مصروفي</span><span>نسخة شخصية بسيطة لإدارة الإنفاق اليومي</span></footer>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
